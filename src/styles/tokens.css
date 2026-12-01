@@ -1,0 +1,23 @@
+/* Tokens de Tropa: mismos valores que el prototipo v5 (solo modo claro) */
+:root{color-scheme:light;
+--bg:#fafaf8;
+  --side:#ffffff;
+  --card:#ffffff;
+  --ink:#1f2420;
+  --mut:#70756f;
+  --line:#e7e8e3;
+  --soft:#f2f3ef;
+  --g:#3d5a2e;
+  --gb:#3d5a2e;
+  --gs:#edf3e8;
+  --gm:#b5c5aa;
+--y:#3d5a2e;
+  --warn:#fdf3e6;
+  --warni:#9a4b13;
+  --red:#b42318;
+  --redb:#fdeeec;
+  --blue:#3b6fd4;
+  --in:#3d5a2e;
+  --out:#d3dace;
+  --outi:#6b8f5e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
