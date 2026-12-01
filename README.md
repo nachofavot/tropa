@@ -12,7 +12,7 @@ Lleva unos 20 minutos. **Las claves secretas nunca se pegan en un chat ni en el 
 
 ### 1. Supabase (la base de datos)
 
-1. Entrá a [supabase.com](https://supabase.com), creá una cuenta y un proyecto nuevo. Región: **South America (São Paulo)**. Guardá la contraseña de la base en un lugar seguro.
+1. Entrá a [supabase.com](https://supabase.com), creá una cuenta y un proyecto nuevo. Región: **South America (São Paulo)** (la página corre en São Paulo también, por `vercel.json`, para que importar sea rápido). Guardá la contraseña de la base en un lugar seguro.
 2. En el menú, **SQL Editor → New query**. Copiá todo el contenido de `supabase/migrations/0001_nucleo.sql`, pegalo y tocá **Run**. Tiene que decir *Success*.
 3. **Authentication → URL Configuration**: en *Site URL* poné la dirección que te va a dar Vercel en el paso 2 (por ejemplo `https://tropa.vercel.app`). Podés volver a este paso después.
 4. **Authentication → Emails → Templates**. En cada plantilla, cambiá el link por uno que apunte a Tropa:
@@ -28,7 +28,8 @@ Lleva unos 20 minutos. **Las claves secretas nunca se pegan en un chat ni en el 
 5. Anotá estos datos (los vas a pegar en Vercel, no en ningún otro lado):
    - **Project Settings → API**: *Project URL* y la clave *anon public*. Estas dos son públicas.
    - **Project Settings → API**: la clave *service_role*. **Es secreta.**
-   - **Connect → Connection string → Transaction pooler** (puerto 6543). Reemplazá `[YOUR-PASSWORD]` por la contraseña de la base. **Es secreta.**
+   - **Connect → Connection string → Transaction pooler** (puerto 6543). Reemplazá `[YOUR-PASSWORD]` por la contraseña de la base. **Es secreta.** Es la que usa la página.
+   - **Connect → Connection string → Session pooler** (puerto 5432), también con la contraseña. **Es secreta.** Es la que usa el respaldo.
 
 ### 2. Vercel (la página)
 
@@ -48,7 +49,7 @@ Lleva unos 20 minutos. **Las claves secretas nunca se pegan en un chat ni en el 
 
 ### 3. GitHub (el respaldo diario)
 
-1. En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**. Nombre `SUPABASE_DB_URL`, valor: la misma connection string del paso 1.5.
+1. En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**. Nombre `SUPABASE_DB_URL`, valor: la connection string del **Session pooler** (puerto 5432) del paso 1.5. El respaldo no funciona con la del Transaction pooler.
 2. **Actions → Respaldo diario → Run workflow** para probarlo una vez. Al terminar, en la corrida aparece un archivo `respaldo-…` para bajar.
 
 Desde ahí corre solo todas las noches a las 3:17 y cada copia se guarda 30 días. Supabase además hace sus propios respaldos diarios.

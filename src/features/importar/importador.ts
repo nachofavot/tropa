@@ -18,16 +18,24 @@ export async function importarPlanilla(tx: Tx, est: string, f: PlanillaFilas, ho
     const [p] = await tx`insert into potreros(establecimiento_id, nombre, uso) values (${est}, ${n}, 'Cría') returning id`
     potreros.set(k, p.id); return p.id as string
   }
-  // pasada 1: animales
+  // pasada 1: animales. Un animal ya cargado (por esta planilla, o a mano con la misma caravana y nacimiento) no se duplica.
+  const dePlanilla = new Map<string, string>()
   for (const a of f.animales) {
-    const r = await tx`insert into animales(establecimiento_id, caravana, sexo, raza, nacimiento, nacimiento_aprox, peso_nacer, es_toro, origen, estado, potrero_id, clave_externa)
+    const [ya] = await tx`select id from animales where establecimiento_id = ${est} and borrado_en is null
+      and (clave_externa = ${'pl:a:' + a.caravana} or (caravana = ${a.caravana} and nacimiento = ${a.nacimiento})) order by (clave_externa is not null) desc limit 1`
+    if (ya) { dePlanilla.set(a.caravana, ya.id); continue }
+    const [n] = await tx`insert into animales(establecimiento_id, caravana, sexo, raza, nacimiento, nacimiento_aprox, peso_nacer, es_toro, origen, estado, potrero_id, clave_externa)
       values (${est}, ${a.caravana}, ${a.sexo}, ${a.raza}, ${a.nacimiento}, ${a.aprox}, ${a.pesoNacer}, false, ${a.origen === 'comprado' ? 'comprado' : 'importado'}, ${a.estado}, ${a.estado === 'activo' ? await potreroId(a.potrero) : null}, ${'pl:a:' + a.caravana})
-      on conflict (establecimiento_id, clave_externa) where clave_externa is not null do nothing returning id`
-    if (r.length) animales++
+      returning id`
+    dePlanilla.set(a.caravana, n.id); animales++
   }
+  // caravana → animal: primero los de la planilla, después los activos del sistema
   const ids = new Map<string, { id: string; sexo: string; nacimiento: string; estado: Estado; madre_id: string | null; padre_id: string | null }>()
-  for (const r of await tx`select id, caravana, sexo, nacimiento, estado, madre_id, padre_id from animales where establecimiento_id = ${est} and borrado_en is null order by (estado = 'activo') desc`)
-    if (r.caravana && !ids.has(r.caravana)) ids.set(r.caravana, { id: r.id, sexo: r.sexo, nacimiento: iso(r.nacimiento), estado: r.estado, madre_id: r.madre_id, padre_id: r.padre_id })
+  const todos = await tx`select id, caravana, sexo, nacimiento, estado, madre_id, padre_id from animales where establecimiento_id = ${est} and borrado_en is null order by (estado = 'activo') desc`
+  const fila = (r: (typeof todos)[number]) => ({ id: r.id, sexo: r.sexo, nacimiento: iso(r.nacimiento), estado: r.estado, madre_id: r.madre_id, padre_id: r.padre_id })
+  const porId = new Map(todos.map(r => [r.id as string, r]))
+  for (const [c, id] of dePlanilla) ids.set(c, fila(porId.get(id)!))
+  for (const r of todos) if (r.caravana && !ids.has(r.caravana)) ids.set(r.caravana, fila(r))
   const ev = async (caravana: string, tipo: string, fecha: string, datos: Record<string, unknown>, clave: string) => {
     const a = ids.get(caravana); if (!a) return
     const r = await tx`insert into eventos(establecimiento_id, animal_id, tipo, fecha, datos, clave_externa) values (${est}, ${a.id}, ${tipo}, ${fecha}, ${tx.json(datos as never)}, ${clave})

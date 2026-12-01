@@ -65,7 +65,7 @@ export function previsualizar(f: PlanillaFilas, sis: Sistema, hoy: string): Prev
     if (prev) errores.push({ hoja: 'Animales', fila: a.fila, mensaje: prev.estado === 'activo' && a.estado === 'activo' ? `Caravana ${a.caravana} repetida entre animales activos (filas ${prev.fila} y ${a.fila})` : `Caravana ${a.caravana} repetida en la planilla (filas ${prev.fila} y ${a.fila})` })
     else porCar.set(a.caravana, a)
     const s = sis.animales.get(a.caravana)
-    if (s && s.estado === 'activo' && a.estado === 'activo' && s.clave !== `pl:a:${a.caravana}`) errores.push({ hoja: 'Animales', fila: a.fila, mensaje: `La caravana ${a.caravana} ya está en el rodeo y no vino de esta planilla` })
+    if (s && s.estado === 'activo' && a.estado === 'activo' && s.clave !== `pl:a:${a.caravana}` && s.nacimiento !== a.nacimiento) errores.push({ hoja: 'Animales', fila: a.fila, mensaje: `La caravana ${a.caravana} ya está en el rodeo y no vino de esta planilla` })
     if (a.nacimiento > hoy) errores.push({ hoja: 'Animales', fila: a.fila, mensaje: 'La fecha de nacimiento es futura' })
   }
   const nacDe = (c: string) => porCar.get(c)?.nacimiento ?? sis.animales.get(c)?.nacimiento
@@ -83,6 +83,7 @@ export function previsualizar(f: PlanillaFilas, sis: Sistema, hoy: string): Prev
     if (n && e.fecha < n) { errores.push({ hoja: e.hoja, fila: e.fila, mensaje: 'La fecha es anterior al nacimiento del animal' }); continue }
     eventos++
   }
-  const nuevos = f.animales.filter(a => !sis.animales.has(a.caravana)).length
+  const esta = (a: FAnimal) => { const s = sis.animales.get(a.caravana); return !!s && (s.clave === `pl:a:${a.caravana}` || s.nacimiento === a.nacimiento) }
+  const nuevos = f.animales.filter(a => !esta(a)).length
   return { nuevos: { animales: nuevos, eventos: eventos + f.animales.filter(a => a.madre).length }, actualizados: f.animales.length - nuevos, errores, avisos }
 }

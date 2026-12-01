@@ -51,3 +51,18 @@ describe('importar planilla', () => {
     expect(despues).toEqual(antes)
   })
 })
+
+describe('planilla con animales ya cargados a mano', () => {
+  it('un animal que ya está (misma caravana y nacimiento) no se duplica; otra fecha es otro animal', async () => {
+    const B = await campoConAdmin()
+    await como(B.admin, tx => tx`insert into animales(establecimiento_id, caravana, sexo, nacimiento, estado) values (${B.est}, '0105', 'H', '2010-09-01', 'vendido')`)
+    const misma = await leerPlanilla(await libroCon({ Animales: [['0105', 'H', 'Angus', '01/09/2010', 'SI', '', '', null, 'comprado', 'vendido', '']], Pesadas: [['0105', '01/03/2011', 300]] }))
+    expect((await como(B.admin, tx => importarPlanilla(tx, B.est, misma.filas, HOY))).animales).toBe(0)
+    const otra = await leerPlanilla(await libroCon({ Animales: [['0105', 'H', 'Angus', '01/09/2016', 'NO', '', '', null, 'nacido', 'baja', '']], Pesadas: [['0105', '01/03/2017', 280]] }))
+    expect((await como(B.admin, tx => importarPlanilla(tx, B.est, otra.filas, HOY))).animales).toBe(1)
+    const pes = await como(B.admin, tx => tx`select to_char(a.nacimiento, 'YYYY') y from eventos e join animales a on a.id = e.animal_id where e.tipo = 'pesada' and a.establecimiento_id = ${B.est} order by 1`)
+    expect(pes.map(x => x.y)).toEqual(['2010', '2016'])
+    const xs = await como(B.admin, tx => tx`select to_char(nacimiento, 'YYYY') y from animales where establecimiento_id = ${B.est} and caravana = '0105' order by 1`)
+    expect(xs.map(x => x.y)).toEqual(['2010', '2016'])
+  })
+})
