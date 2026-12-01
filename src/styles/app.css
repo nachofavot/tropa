@@ -211,3 +211,6 @@ main{padding-bottom:110px}
 .salir{margin:0 4px;justify-content:center}
 .tabs a.tablink{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:9px;color:var(--mut);text-decoration:none;flex:none;font-weight:500;font-size:14px}
 .tabs a.tablink[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dlgc{display:grid;gap:12px;padding:22px}
+dialog{width:min(560px,94vw);max-height:92vh;overflow:auto}
+.menu button:disabled{opacity:.55;cursor:default}

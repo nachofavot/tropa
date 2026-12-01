@@ -3,6 +3,7 @@ import { Sidebar, type ItemNav } from '@/components/Sidebar'
 import { FabCargar } from '@/components/FabCargar'
 import { getContexto } from '@/lib/sesion'
 import { CargaProvider } from '@/features/carga/CargaContext'
+import { CargaDialog } from '@/features/carga/CargaDialog'
 
 const ITEMS: (ItemNav & { soloAdmin?: boolean })[] = [
   { href: '/ganaderia', label: 'Ganadería', icono: 'tag' },
@@ -20,6 +21,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Sidebar items={items} pie={`Establecimiento ${c.establecimiento.nombre}`} />
       <div><main id="view">{children}</main></div>
       <FabCargar />
+      <CargaDialog />
       <div id="toast" role="status" />
     </div></CargaProvider>
   )
