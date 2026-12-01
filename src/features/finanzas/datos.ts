@@ -45,8 +45,11 @@ export async function borrarMovimiento(tx: Tx, est: string, id: string) {
 
 export async function importarMovimientos(tx: Tx, est: string, items: MovimientoNuevo[], origen: 'gastosbot' | 'planilla') {
   let nuevos = 0, repetidos = 0
+  const vistos = new Map<string, number>()
   for (const it of items) {
-    const clave = claveMovimiento(it)
+    const base = claveMovimiento(it), k = vistos.get(base) ?? 0
+    vistos.set(base, k + 1)
+    const clave = k ? `${base}#${k}` : base
     const r = await tx`insert into movimientos_financieros(establecimiento_id, fecha, tipo, categoria_id, concepto, monto, origen, clave_externa)
       values (${est}, ${it.fecha}, ${it.tipo}, ${await categoriaId(tx, est, it.categoria, it.tipo)}, ${it.concepto}, ${it.monto}, ${origen}, ${clave})
       on conflict (establecimiento_id, clave_externa) where clave_externa is not null do nothing returning id`

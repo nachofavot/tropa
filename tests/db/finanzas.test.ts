@@ -14,6 +14,12 @@ describe('finanzas', () => {
     expect(await como(A.admin, tx => importarMovimientos(tx, A.est, items, 'gastosbot'))).toEqual({ nuevos: 0, repetidos: 2 })
     expect(await como(A.admin, tx => listarMovimientos(tx, A.est, {}))).toHaveLength(2)
   })
+  it('dos gastos idénticos en el mismo archivo se importan los dos, y reimportar no duplica', async () => {
+    const dos = [{ fecha: '2026-10-01', tipo: 'out' as const, categoria: 'Combustible', monto: 50000, concepto: 'Gasoil' }, { fecha: '2026-10-01', tipo: 'out' as const, categoria: 'Combustible', monto: 50000, concepto: 'Gasoil' }]
+    expect(await como(A.admin, tx => importarMovimientos(tx, A.est, dos, 'gastosbot'))).toEqual({ nuevos: 2, repetidos: 0 })
+    expect(await como(A.admin, tx => importarMovimientos(tx, A.est, dos, 'gastosbot'))).toEqual({ nuevos: 0, repetidos: 2 })
+    await como(A.admin, tx => tx`update movimientos_financieros set borrado_en = now() where fecha = '2026-10-01'`)
+  })
   it('guardar, editar y borrar un movimiento', async () => {
     const id = await como(A.admin, tx => guardarMovimiento(tx, A.est, { fecha: '2026-11-25', tipo: 'out', categoria: 'Combustible', concepto: 'Gasoil', monto: 200000 }))
     await como(A.admin, tx => guardarMovimiento(tx, A.est, { id, fecha: '2026-11-25', tipo: 'out', categoria: 'Combustible', concepto: 'Gasoil 300 l', monto: 250000 }))
