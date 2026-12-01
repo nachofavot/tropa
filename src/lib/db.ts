@@ -8,7 +8,9 @@ let cliente: Sql | null = null
 /** Conexión al Postgres de Supabase (solo servidor). */
 export function sqlCliente(url = process.env.SUPABASE_DB_URL): Sql {
   if (!url) throw new Error('Falta SUPABASE_DB_URL')
-  if (!cliente) cliente = postgres(url, { prepare: false, max: 5, idle_timeout: 20 })
+  const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url)
+  // Supabase exige SSL; el Postgres local de las pruebas no lo tiene
+  if (!cliente) cliente = postgres(url, { prepare: false, max: 5, idle_timeout: 20, connect_timeout: 10, ssl: local ? false : 'require' })
   return cliente
 }
 
