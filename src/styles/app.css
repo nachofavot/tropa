@@ -209,3 +209,5 @@ main{padding-bottom:110px}
 .seg button{flex:1;border:0;background:transparent;min-height:36px;color:var(--mut)}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .salir{margin:0 4px;justify-content:center}
+.tabs a.tablink{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:9px;color:var(--mut);text-decoration:none;flex:none;font-weight:500;font-size:14px}
+.tabs a.tablink[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}

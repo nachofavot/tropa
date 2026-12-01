@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { Sidebar, type ItemNav } from '@/components/Sidebar'
 import { FabCargar } from '@/components/FabCargar'
 import { getContexto } from '@/lib/sesion'
+import { CargaProvider } from '@/features/carga/CargaContext'
 
 const ITEMS: (ItemNav & { soloAdmin?: boolean })[] = [
   { href: '/ganaderia', label: 'Ganadería', icono: 'tag' },
@@ -15,11 +16,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!c.establecimiento) redirect('/bienvenida')
   const items = ITEMS.filter(i => !i.soloAdmin || c.rol === 'admin')
   return (
-    <div className="app">
+    <CargaProvider><div className="app">
       <Sidebar items={items} pie={`Establecimiento ${c.establecimiento.nombre}`} />
       <div><main id="view">{children}</main></div>
       <FabCargar />
       <div id="toast" role="status" />
-    </div>
+    </div></CargaProvider>
   )
 }
