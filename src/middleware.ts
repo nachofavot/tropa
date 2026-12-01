@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
-const PUBLICAS = ['/ingresar', '/catalogo-publico']
+const PUBLICAS = ['/ingresar', '/auth/', '/catalogo-publico']
 
 export async function middleware(req: NextRequest) {
   const publica = PUBLICAS.some(p => req.nextUrl.pathname.startsWith(p))

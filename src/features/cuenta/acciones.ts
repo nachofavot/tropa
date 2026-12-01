@@ -81,3 +81,24 @@ export async function invitarUsuario(email: string, rol: 'admin' | 'empleado', n
   } catch { return { ok: false, error: 'Ese usuario ya es parte del campo' } }
   return { ok: true, mensaje: `Invitación enviada a ${email}` }
 }
+
+/** Manda el email para elegir una contraseña nueva. No dice si el email existe. */
+export async function recuperarClave(_: Resultado | null, f: FormData): Promise<Resultado> {
+  const email = String(f.get('email') || '').trim().toLowerCase()
+  if (!email) return { ok: false, error: 'Poné tu email' }
+  if (!modoPrueba()) await (await supabaseServidor()).auth.resetPasswordForEmail(email)
+  return { ok: true, mensaje: 'Si el email está registrado, te llega un link para elegir una contraseña nueva' }
+}
+
+/** Guarda la contraseña nueva (después de una invitación o de "olvidé mi contraseña"). */
+export async function actualizarClave(_: Resultado | null, f: FormData): Promise<Resultado> {
+  const u = await usuarioActual()
+  if (!u) redirect('/ingresar')
+  const clave = String(f.get('clave') || '')
+  if (clave.length < 8) return { ok: false, error: 'La contraseña tiene que tener al menos 8 caracteres' }
+  if (!modoPrueba()) {
+    const { error } = await (await supabaseServidor()).auth.updateUser({ password: clave })
+    if (error) return { ok: false, error: 'No se pudo guardar la contraseña. Probá de nuevo.' }
+  }
+  redirect('/ganaderia')
+}

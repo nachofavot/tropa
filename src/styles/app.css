@@ -215,3 +215,4 @@ main{padding-bottom:110px}
 dialog{width:min(560px,94vw);max-height:92vh;overflow:auto}
 .menu button:disabled{opacity:.55;cursor:default}
 dialog.modal{position:fixed;inset:0;margin:auto;z-index:30;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+button.link{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:0;padding:4px 0;justify-self:center;font-weight:400}button.link:hover{background:none;color:var(--ink)}
