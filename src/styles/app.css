@@ -202,3 +202,10 @@ main{padding-bottom:110px}
  .map{grid-template-rows:repeat(3,78px)}.cbar{grid-template-columns:96px minmax(0,1fr) 44px}
  .msg{max-width:90%}.tl li{grid-template-columns:70px minmax(0,1fr)}
 }
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(440px,100%);display:grid;gap:16px;padding:28px}
+.auth-card .logo{padding:0}
+.auth-card label,.form-grid label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
+.seg button{flex:1;border:0;background:transparent;min-height:36px;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.salir{margin:0 4px;justify-content:center}

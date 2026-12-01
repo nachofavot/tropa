@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test'
 const base = process.env.BASE_URL || 'http://localhost:3100'
 export default defineConfig({
   testDir: 'tests/e2e',
+  globalSetup: './tests/e2e/global-setup.ts',
   workers: 1,
   use: { baseURL: base, launchOptions: { executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome' } },
   webServer: process.env.BASE_URL ? undefined : {

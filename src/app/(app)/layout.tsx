@@ -1,16 +1,22 @@
+import { redirect } from 'next/navigation'
 import { Sidebar, type ItemNav } from '@/components/Sidebar'
 import { FabCargar } from '@/components/FabCargar'
+import { getContexto } from '@/lib/sesion'
 
-const ITEMS: ItemNav[] = [
+const ITEMS: (ItemNav & { soloAdmin?: boolean })[] = [
   { href: '/ganaderia', label: 'Ganadería', icono: 'tag' },
-  { href: '/finanzas', label: 'Finanzas', icono: 'dollar' },
-  { href: '/configuracion', label: 'Configuración', icono: 'sliders' },
+  { href: '/finanzas', label: 'Finanzas', icono: 'dollar', soloAdmin: true },
+  { href: '/configuracion', label: 'Configuración', icono: 'sliders', soloAdmin: true },
 ]
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const c = await getContexto()
+  if (!c.usuario) redirect('/ingresar')
+  if (!c.establecimiento) redirect('/bienvenida')
+  const items = ITEMS.filter(i => !i.soloAdmin || c.rol === 'admin')
   return (
     <div className="app">
-      <Sidebar items={ITEMS} pie="Tropa" />
+      <Sidebar items={items} pie={`Establecimiento ${c.establecimiento.nombre}`} />
       <div><main id="view">{children}</main></div>
       <FabCargar />
       <div id="toast" role="status" />

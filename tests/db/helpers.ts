@@ -2,7 +2,7 @@ import postgres from 'postgres'
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
-import { conUsuario, type Tx } from '@/lib/db'
+import { conUsuario, type Tx } from '../../src/lib/db'
 
 export const URL_TEST = process.env.TEST_DB_URL || 'postgres://postgres:postgres@localhost:5432/tropa_test'
 export const sqlAdmin = postgres(URL_TEST, { prepare: false, max: 3, onnotice: () => {} })
@@ -25,11 +25,11 @@ grant execute on function auth.uid() to authenticated, anon;
 `
 
 /** Base limpia con las migraciones aplicadas. */
-export async function baseLimpia() {
-  await sqlAdmin.unsafe(STUB)
+export async function baseLimpia(sql: postgres.Sql = sqlAdmin) {
+  await sql.unsafe(STUB)
   const dir = path.resolve(__dirname, '../../supabase/migrations')
   for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) {
-    await sqlAdmin.unsafe(readFileSync(path.join(dir, f), 'utf8'))
+    await sql.unsafe(readFileSync(path.join(dir, f), 'utf8'))
   }
 }
 
