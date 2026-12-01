@@ -1,2 +1,2 @@
 import { redirect } from 'next/navigation'
-export default function Config() { redirect('/configuracion/potreros') }
+export default function Config() { redirect('/configuracion/establecimiento') }

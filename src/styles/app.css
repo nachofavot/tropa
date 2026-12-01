@@ -25,7 +25,7 @@ main{padding:28px clamp(16px,3vw,36px) 60px;max-width:1360px;width:100%}
 .pa{display:flex;gap:8px;flex-wrap:wrap}
 button,.btn{font:500 14px Inter,sans-serif;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
 button:hover,.btn:hover{background:var(--soft)}
-button.pri{background:var(--gb);border-color:var(--gb);color:#fff}button.pri:hover{filter:brightness(1.1)}
+button.pri,.btn.pri{background:var(--gb);border-color:var(--gb);color:#fff}button.pri:hover,.btn.pri:hover{filter:brightness(1.1)}
 button .ic{width:16px;height:16px}
 input,select,textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:42px}
 :focus-visible{outline:2px solid var(--g);outline-offset:2px}
