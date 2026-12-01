@@ -6,6 +6,7 @@ import { Icono } from '@/components/Icono'
 import { CATEGORIAS } from '@/domain/tipos'
 import * as A from './acciones'
 import type { Resultado } from './datos'
+import { FormMovimiento } from '@/features/finanzas/FormMovimiento'
 
 type Datos = Awaited<ReturnType<typeof A.datosCarga>>
 
@@ -26,7 +27,7 @@ const ACCION: Partial<Record<TipoCarga, (fd: FormData) => Promise<Resultado>>> =
   destete: A.accionDestete, compra: A.accionCompra, venta: A.accionVenta, baja: A.accionBaja, caravana: A.accionCaravana,
 }
 
-export function CargaDialog({ formularioMovimiento }: { formularioMovimiento?: (cerrar: () => void) => React.ReactNode }) {
+export function CargaDialog({ esAdmin }: { esAdmin: boolean }) {
   const { estado, abrir, cerrar, avisar } = useCarga()
   const ref = useRef<HTMLDialogElement>(null)
   const [datos, setDatos] = useState<Datos | null>(null)
@@ -59,12 +60,12 @@ export function CargaDialog({ formularioMovimiento }: { formularioMovimiento?: (
       {tipo === 'menu' && (
         <div className="dlgc">
           <h2>¿Qué querés cargar?</h2>
-          <div className="menu">{MENU.filter(([k]) => k !== 'movimiento' || formularioMovimiento).map(([k, i, t, d]) => <button type="button" key={k} onClick={() => abrir(k, estado.ids)}><i><Icono n={i} /></i><span><b>{t}</b><small>{d}</small></span></button>)}
+          <div className="menu">{MENU.filter(([k]) => esAdmin || !['movimiento', 'compra', 'venta'].includes(k)).map(([k, i, t, d]) => <button type="button" key={k} onClick={() => abrir(k, estado.ids)}><i><Icono n={i} /></i><span><b>{t}</b><small>{d}</small></span></button>)}
             <button type="button" disabled><i><Icono n="spark" /></i><span><b>Cargar escribiendo</b><small>Próximamente</small></span></button></div>
           <div className="right"><button type="button" onClick={cerrar}>Cerrar</button></div>
         </div>
       )}
-      {tipo === 'movimiento' && formularioMovimiento?.(cerrar)}
+      {tipo === 'movimiento' && <FormMovimiento cerrar={cerrar} />}
       {tipo && tipo !== 'menu' && tipo !== 'movimiento' && !datos && <div className="dlgc"><p className="hint">Cargando…</p></div>}
       {tipo && tipo !== 'menu' && tipo !== 'movimiento' && datos && (
         <form className="dlgc" action={enviar} key={tipo}>

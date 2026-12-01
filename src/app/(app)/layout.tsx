@@ -21,7 +21,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Sidebar items={items} pie={`Establecimiento ${c.establecimiento.nombre}`} />
       <div><main id="view">{children}</main></div>
       <FabCargar />
-      <CargaDialog />
+      <CargaDialog esAdmin={c.rol === 'admin'} />
       <div id="toast" role="status" />
     </div></CargaProvider>
   )
