@@ -25,7 +25,9 @@ export default async function Ganaderia({ searchParams }: { searchParams: Promis
         <Kpi label="Cabezas" value={String(todos.length)} icono="tag" />
         <Kpi label="Vacas" value={String(cuenta('Vaca'))} icono="heart" />
         <Kpi label="Vaquillonas" value={String(cuenta('Vaquillona'))} icono="leaf" />
-        <Kpi label="Terneros y terneras" value={String(cuenta('Ternero') + cuenta('Ternera'))} icono="scale" />
+        <Kpi label="Toros" value={String(cuenta('Toro'))} icono="shield" />
+        <Kpi label="Terneros" value={String(cuenta('Ternero'))} icono="scale" />
+        <Kpi label="Terneras" value={String(cuenta('Ternera'))} icono="scale" />
       </div>
       <section className="card">
         <form className="tools" method="get">

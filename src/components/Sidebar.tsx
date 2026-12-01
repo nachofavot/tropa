@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Icono } from './Icono'
 import { Logo } from './Logo'
+import { BotonTema } from './Tema'
 import { salir } from '@/features/cuenta/acciones'
 
 export type ItemNav = { href: string; label: string; icono: string }
@@ -24,6 +25,7 @@ export function Sidebar({ items, pie }: { items: ItemNav[]; pie: string }) {
             </Link>
           ))}
         </nav>
+        <BotonTema />
         <form action={salir}><button className="salir" style={{ width: '100%' }}>Salir</button></form>
         <div className="side-foot">{pie}</div>
       </aside>

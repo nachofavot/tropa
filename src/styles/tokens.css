@@ -1,4 +1,4 @@
-/* Tokens de Tropa: mismos valores que el prototipo v5 (solo modo claro) */
+/* Tokens de Tropa: modo claro (por defecto) y modo oscuro */
 :root{color-scheme:light;
 --bg:#fafaf8;
   --side:#ffffff;
@@ -20,4 +20,30 @@
   --in:#3d5a2e;
   --out:#d3dace;
   --outi:#6b8f5e}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+/* modo oscuro: lo elige el usuario o, si no eligió, el sistema */
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#121512;
+  --side:#171b17;
+  --card:#1a1e1a;
+  --ink:#e8ebe6;
+  --mut:#9aa196;
+  --line:#2b312b;
+  --soft:#222722;
+  --g:#9cc28a;
+  --gb:#4a6d39;
+  --gs:#1e2a1b;
+  --gm:#4f6a44;
+  --y:#9cc28a;
+  --warn:#2a2116;
+  --warni:#e9a96a;
+  --red:#f28b82;
+  --redb:#2d1b1a;
+  --blue:#8ab4f8;
+  --in:#7fae6a;
+  --out:#3a4237;
+  --outi:#9cc28a}
+:root[data-theme=dark] .fab:hover{background:#56803f}
+:root[data-theme=dark] .sw span{background:#3a403a}
+:root[data-theme=dark] .wa{background:#1f231e}:root[data-theme=dark] .wa div{background:#2a2f29}
+:root[data-theme=dark] .dbox.dc-b{background:#1a2638}
+:root[data-theme=dark] img.logo-inv{filter:invert(1)}
