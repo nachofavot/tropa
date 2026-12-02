@@ -1,4 +1,5 @@
 'use client'
+import { crearCatalogo } from '@/features/catalogo/acciones'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -13,9 +14,9 @@ export const EstadoPill = ({ a }: { a: Pick<FilaAnimal, 'estado' | 'salida'> }) 
     : a.estado === 'vendido' ? <span className="st v">Vendido {a.salida?.slice(0, 4)}</span>
     : <span className="st m">Baja {a.salida?.slice(0, 4)}</span>
 
-export function TablaAnimales({ filas, hoy }: { filas: FilaAnimal[]; hoy: string }) {
+export function TablaAnimales({ filas, hoy, esAdmin = false }: { filas: FilaAnimal[]; hoy: string; esAdmin?: boolean }) {
   const router = useRouter()
-  const { abrir } = useCarga()
+  const { abrir, avisar } = useCarga()
   const [sel, setSel] = useState<Set<string>>(new Set())
   const [lim, setLim] = useState(80)
   const activos = filas.filter(a => a.estado === 'activo')
@@ -30,6 +31,7 @@ export function TablaAnimales({ filas, hoy }: { filas: FilaAnimal[]; hoy: string
           <button onClick={() => abrir('potrero', ids)}><Icono n="map" />Mover</button>
           <button onClick={() => abrir('sanidad', ids)}><Icono n="shield" />Vacunar o tratar</button>
           <button onClick={() => abrir('venta', ids)}><Icono n="dollar" />Vender</button>
+          {esAdmin && <button onClick={async () => { const t = prompt('Título del catálogo (lo ve el comprador)', 'Hacienda en venta'); if (t == null) return; const r = await crearCatalogo(ids, t, null); if (r.ok) { const url = `${location.origin}/catalogo/${r.token}`; try { await navigator.clipboard.writeText(url) } catch { /* sin portapapeles */ } avisar('Catálogo creado: el enlace quedó copiado') } else avisar(r.error) }}><Icono n="link" />Armar catálogo</button>}
           <button onClick={() => setSel(new Set())}>Desmarcar</button>
         </div>
       )}

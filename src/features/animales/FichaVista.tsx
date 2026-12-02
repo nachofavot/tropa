@@ -36,7 +36,7 @@ export function FichaVista({ f, hoy }: { f: Ficha; hoy: string }) {
             <div className="ch" style={{ marginBottom: 12 }}>
               <div><h1>{a.categoria} {a.caravana ?? 'sin caravana'}{a.apodo ? ` ${a.apodo}` : ''}</h1><div style={{ marginTop: 6 }}><EstadoPill a={a} />{a.provisoria && <span className="st o" style={{ marginLeft: 6 }}>Caravana provisoria</span>}</div></div>
               {a.estado === 'activo' && <div className="pa">
-                {a.provisoria && <button onClick={() => abrir('caravana', [a.id])}>Poner caravana</button>}
+                <button onClick={() => abrir('caravana', [a.id])}>{a.provisoria ? 'Poner caravana' : 'Cambiar caravana'}</button>
                 <button className="pri" onClick={() => abrir('menu', [a.id])}><Icono n="plus" />Cargar algo</button>
               </div>}
             </div>

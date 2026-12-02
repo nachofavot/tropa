@@ -1,7 +1,7 @@
 'use client'
 import { createContext, useCallback, useContext, useState } from 'react'
 
-export type TipoCarga = 'menu' | 'nacimiento' | 'pesada' | 'sanidad' | 'potrero' | 'tacto' | 'destete' | 'compra' | 'venta' | 'baja' | 'movimiento' | 'caravana'
+export type TipoCarga = 'menu' | 'nacimiento' | 'pesada' | 'sanidad' | 'potrero' | 'tacto' | 'destete' | 'compra' | 'venta' | 'baja' | 'movimiento' | 'caravana' | 'lluvia' | 'balanceado' | 'escrita'
 interface Estado { tipo: TipoCarga | null; ids: string[] }
 interface Ctx { estado: Estado; abrir: (tipo?: TipoCarga, ids?: string[]) => void; cerrar: () => void; avisar: (t: string) => void }
 

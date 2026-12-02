@@ -11,14 +11,14 @@ test('importar el mismo CSV de GastosBot dos veces deja un solo movimiento', asy
     await page.getByRole('button', { name: 'Importar 1 movimientos' }).click()
     await expect(page.locator('#toast')).toContainText(esperado)
   }
-  await page.goto('/finanzas')
+  await page.goto('/finanzas?tab=movimientos')
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await expect(page.locator('tbody tr')).toContainText('Rollos')
 })
 
 test('cargar un gasto desde el botón Cargar y editarlo', async ({ page }) => {
   await registrarYCrearCampo(page)
-  await page.goto('/finanzas')
+  await page.goto('/finanzas?tab=movimientos')
   await page.getByRole('button', { name: 'Cargar datos' }).click()
   await page.locator('#dlg').getByRole('button', { name: /Gasto o ingreso/ }).click()
   await page.locator('#dlg select[name=categoria]').selectOption('Combustible')

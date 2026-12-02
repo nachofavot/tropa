@@ -7,6 +7,7 @@ import { CATEGORIAS } from '@/domain/tipos'
 import * as A from './acciones'
 import type { Resultado } from './datos'
 import { FormMovimiento } from '@/features/finanzas/FormMovimiento'
+import { FormLluvia, FormBalanceado, FormEscrita } from './FormsExtra'
 
 type Datos = Awaited<ReturnType<typeof A.datosCarga>>
 
@@ -21,6 +22,9 @@ const MENU: [TipoCarga, string, string, string][] = [
   ['venta', 'dollar', 'Venta', 'Con DT-e y comisión'],
   ['baja', 'alert', 'Baja', 'Muerte, robo o extravío'],
   ['movimiento', 'file', 'Gasto o ingreso', 'Movimiento de plata'],
+  ['balanceado', 'box', 'Entrega de balanceado', 'Al encierre'],
+  ['lluvia', 'rain', 'Lluvia', 'Milímetros'],
+  ['escrita', 'spark', 'Cargar escribiendo', 'Como en un mensaje'],
 ]
 const ACCION: Partial<Record<TipoCarga, (fd: FormData) => Promise<Resultado>>> = {
   nacimiento: A.accionNacimiento, pesada: A.accionPesada, sanidad: A.accionSanidad, potrero: A.accionPotrero, tacto: A.accionTacto,
@@ -41,7 +45,7 @@ export function CargaDialog({ esAdmin }: { esAdmin: boolean }) {
     if (tipo && !d.open) d.showModal()
     if (!tipo && d.open) d.close()
     setError('')
-    if (tipo && tipo !== 'menu') A.datosCarga(estado.ids).then(setDatos)
+    if (tipo && !['menu', 'movimiento', 'lluvia', 'balanceado', 'escrita'].includes(tipo)) A.datosCarga(estado.ids).then(setDatos)
   }, [tipo, estado.ids])
 
   const enviar = (fd: FormData) => {
@@ -60,14 +64,16 @@ export function CargaDialog({ esAdmin }: { esAdmin: boolean }) {
       {tipo === 'menu' && (
         <div className="dlgc">
           <h2>¿Qué querés cargar?</h2>
-          <div className="menu">{MENU.filter(([k]) => esAdmin || !['movimiento', 'compra', 'venta'].includes(k)).map(([k, i, t, d]) => <button type="button" key={k} onClick={() => abrir(k, estado.ids)}><i><Icono n={i} /></i><span><b>{t}</b><small>{d}</small></span></button>)}
-            <button type="button" disabled><i><Icono n="spark" /></i><span><b>Cargar escribiendo</b><small>Próximamente</small></span></button></div>
+          <div className="menu">{MENU.filter(([k]) => esAdmin || !['movimiento', 'compra', 'venta'].includes(k)).map(([k, i, t, d]) => <button type="button" key={k} onClick={() => abrir(k, estado.ids)}><i><Icono n={i} /></i><span><b>{t}</b><small>{d}</small></span></button>)}</div>
           <div className="right"><button type="button" onClick={cerrar}>Cerrar</button></div>
         </div>
       )}
       {tipo === 'movimiento' && <FormMovimiento cerrar={cerrar} />}
-      {tipo && tipo !== 'menu' && tipo !== 'movimiento' && !datos && <div className="dlgc"><p className="hint">Cargando…</p></div>}
-      {tipo && tipo !== 'menu' && tipo !== 'movimiento' && datos && (
+      {tipo === 'lluvia' && <FormLluvia cerrar={cerrar} avisar={avisar} />}
+      {tipo === 'balanceado' && <FormBalanceado cerrar={cerrar} avisar={avisar} esAdmin={esAdmin} />}
+      {tipo === 'escrita' && <FormEscrita cerrar={cerrar} avisar={avisar} />}
+      {tipo && !['menu', 'movimiento', 'lluvia', 'balanceado', 'escrita'].includes(tipo) && !datos && <div className="dlgc"><p className="hint">Cargando…</p></div>}
+      {tipo && !['menu', 'movimiento', 'lluvia', 'balanceado', 'escrita'].includes(tipo) && datos && (
         <form className="dlgc" action={enviar} key={tipo}>
           <Listas d={datos} />
           {tipo === 'nacimiento' && <>

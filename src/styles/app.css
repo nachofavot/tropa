@@ -229,3 +229,13 @@ button.link{background:none;border:0;color:var(--mut);text-decoration:underline;
 @media(max-width:600px){.cal a.dia{min-height:50px;padding:4px}}
 .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px;max-height:280px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;margin:6px 0}.chk label{display:flex;gap:6px;align-items:center;font-weight:400}
+.manga input.grande{font-size:22px;min-height:52px}button.grande{min-height:52px;font-size:17px;width:100%}.ficha-manga{min-height:24px;font-size:15px}.chk1{display:flex;gap:6px;align-items:center;font-weight:500}
+.mapa{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.mapa .pot{flex-basis:180px;min-height:130px;border:1px solid var(--gm);background:var(--gs);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none}.mapa .pot:hover{border-color:var(--g)}.mapa .pot.alta{background:var(--warn);border-color:light-dark(#f3dcb8,#4a3520)}.mapa .pot small{color:var(--mut);font-size:12.5px}.mapa .cab{font-size:26px;font-weight:700;margin-top:auto}.mapa .cab small{font-size:13px;font-weight:500}
+.publico{max-width:900px;margin:0 auto;padding:24px 16px}.publico header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.sim{display:grid;gap:14px}.sim label{display:grid;gap:6px}.sim span{display:flex;justify-content:space-between;gap:8px;font-weight:500}.sim input[type=range]{width:100%;accent-color:var(--g)}
+.barras-h{display:grid;gap:6px;margin-bottom:12px}.barras-h div{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;font-size:13px}.barras-h i{height:14px;border-radius:0 4px 4px 0;display:block;min-width:2px}
+@media print{#side,.mtop,.fab,.tabs,.noimp{display:none!important}.app{display:block}main#view{padding:0}}
+.lista{margin:0;padding-left:20px;display:grid;gap:6px}
+.opciones{display:grid;gap:10px;margin:10px 0}
+.vista{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px;font-size:14px}.vista .ok{color:var(--in)}.vista .mal{color:var(--red)}textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.foto{width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-bottom:10px}
