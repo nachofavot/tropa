@@ -245,3 +245,5 @@ button.link{background:none;border:0;color:var(--mut);text-decoration:underline;
 .navprog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:50;opacity:0;pointer-events:none}.navprog.on{opacity:1;animation:navprog 8s cubic-bezier(.1,.7,.2,1) forwards}
 @keyframes navprog{0%{width:0}10%{width:35%}50%{width:70%}100%{width:92%}}
 .esqueleto{display:none}
+.form-col{display:grid;gap:12px}.form-col label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
+.elegir{display:grid;gap:8px}.lista-el{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}.lista-el table{margin:0}.lista-el tbody tr:hover{background:var(--soft)}

@@ -9,6 +9,9 @@ import { entrarAccion, entregaAccion, cerrarAccion } from '@/features/engorde/ac
 import { coordenadas, pronostico } from '@/features/externos/datos'
 import { proyeccionEncierre, categoria } from '@/domain/rodeo'
 import { BotonAccion, FormAccion } from '@/components/Accion'
+import { ElegirAnimales } from '@/features/engorde/ElegirAnimales'
+import { listarPotreros } from '@/features/potreros/datos'
+import { pesoA } from '@/domain/rodeo'
 import { Kpi } from '@/components/Kpi'
 import { Lineas } from '@/components/Graficos'
 import { formatoFecha, formatoNumero, formatoPlata } from '@/lib/formato'
@@ -18,7 +21,8 @@ const d2 = (v: number | null) => (v == null ? '—' : formatoNumero(v, 2))
 export default async function TandaPagina({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const c = await exigirContexto(), hoy = hoyAR(), est = c.establecimiento.id, admin = c.rol === 'admin', cfg = c.establecimiento.config
-  const { r, tandas } = await conUsuario(c.usuario.id, async tx => ({ r: await cargarRodeo(tx, est, hoy), tandas: await listarTandas(tx, est) }))
+  const { r, tandas, potreros } = await conUsuario(c.usuario.id, async tx => ({ r: await cargarRodeo(tx, est, hoy), tandas: await listarTandas(tx, est), potreros: await listarPotreros(tx, est) }))
+  const nomPot = new Map(potreros.map(p => [p.id as string, p.nombre as string]))
   const t = tandas.find(x => x.id === id); if (!t) notFound()
   const s = resumenTanda(t, r)
   const enOtra = new Set(tandas.filter(x => !x.fin).flatMap(x => x.animales.filter(a => !a.salida).map(a => a.animalId)))
@@ -41,7 +45,7 @@ export default async function TandaPagina({ params }: { params: Promise<{ id: st
       <Kpi label="Conversión" value={s.conversion ? formatoNumero(s.conversion, 1) : '—'} sub={`${formatoNumero(s.kgBal)} kg de balanceado`} icono="box" />
       {admin && <Kpi label="Costo por kg ganado" value={s.costoKg ? formatoPlata(s.costoKg) : '—'} sub={s.costoBal ? `${formatoPlata(s.costoBal)} en balanceado` : undefined} icono="dollar" tono="t1" />}
     </div>
-    {calor.length > 0 && <div className="banner r"><b>Estrés por calor:</b>&nbsp;{calor.length} {calor.length === 1 ? 'día' : 'días'} con índice de {Math.max(...calor.map(d => d.ith))} ({calor.map(d => formatoFecha(d.fecha)).join(', ')}). Agua fresca de sobra, sombra, balanceado temprano y a la tardecita, y no mover ni pesar con calor.</div>}
+    {calor.length > 0 && <div className="banner r"><span><b>Estrés por calor:</b> {calor.length} {calor.length === 1 ? 'día' : 'días'} con índice de {Math.max(...calor.map(d => d.ith))} ({calor.map(d => formatoFecha(d.fecha)).join(', ')}). Agua fresca de sobra, sombra, balanceado temprano y a la tardecita, y no mover ni pesar con calor.</span></div>}
     <div className="g21">
       <section className="card"><div className="ch"><h2>Curva de peso</h2><span>promedio de la tanda</span></div>
         {curva.length > 1 ? <Lineas titulo="Peso promedio de la tanda" cero={false} etiquetas={fechas.map(f => formatoFecha(f).slice(0, 5))} fmt={v => `${Math.round(v)} kg`} series={[{ nombre: 'Peso promedio', valores: curva }]} /> : <p className="hint">Con dos pesadas o más aparece la curva. Pesalos en la Manga.</p>}
@@ -70,9 +74,9 @@ export default async function TandaPagina({ params }: { params: Promise<{ id: st
           {admin && <label>Costo total<input name="costo" inputMode="decimal" placeholder={t.precioBalanceado ? `Si lo dejás vacío: ${formatoPlata(t.precioBalanceado)} por kg` : 'Opcional'} /></label>}
           <p><button className="pri">Cargar entrega</button></p></FormAccion>
           {t.entregas.length > 0 && <p className="note">{t.entregas.length} entregas · última el {formatoFecha(t.entregas[t.entregas.length - 1].fecha)}</p>}</section>}
-        {!t.fin && <section className="card"><h2>Entrar animales</h2>{candidatos.length ? <FormAccion accion={entrarAccion.bind(null, t.id)}>
+        {!t.fin && <section className="card"><h2>Entrar animales</h2>{candidatos.length ? <FormAccion accion={entrarAccion.bind(null, t.id)} className="form-col">
           <label>Fecha de entrada<input name="fecha" type="date" defaultValue={hoy} /></label>
-          <div className="chk">{candidatos.map(a => <label key={a.id}><input type="checkbox" name="animal" value={a.id} />{a.caravana} <small className="note">{categoria(a, hoy)}</small></label>)}</div>
+          <ElegirAnimales key={candidatos.map(a => a.id).join()} candidatos={candidatos.map(a => ({ id: a.id, caravana: a.caravana || 's/c', categoria: categoria(a, hoy), peso: pesoA(a, hoy) ? Math.round(pesoA(a, hoy)!.kg) : null, potrero: a.potreroId ? nomPot.get(a.potreroId) ?? null : null }))} />
           <p><button className="pri">Entrar los elegidos</button></p></FormAccion> : <p className="hint">No hay terneros ni vaquillonas libres para entrar.</p>}</section>}
       </div>
     </div>

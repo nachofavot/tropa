@@ -39,6 +39,14 @@ test('manga, carga escrita y catálogo público con un rodeo cargado', async ({ 
   await page.getByRole('button', { name: 'Importar', exact: true }).click()
   await expect(page.locator('#toast')).toContainText('Importados 2 animales')
 
+  await page.goto('/engorde')
+  await page.getByRole('button', { name: 'Crear tanda' }).click()
+  await page.waitForURL(/\/engorde\/[0-9a-f-]+/)
+  await page.getByRole('checkbox', { name: 'Elegir 0500' }).check()
+  await page.getByRole('button', { name: 'Entrar los elegidos' }).click()
+  await expect(page.locator('#toast')).toContainText('Entró 1 animal')
+  await expect(page.getByRole('link', { name: '0500' })).toBeVisible()
+
   await page.goto('/manga')
   await page.getByLabel('Caravana').fill('0500')
   await expect(page.locator('#ficha-manga')).toContainText('Ternero')

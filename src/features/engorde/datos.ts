@@ -59,7 +59,7 @@ export async function entrarAnimales(tx: Tx, est: string, tandaId: string, ids: 
     n++
   }
   if (t.potrero_id && n) { const m = await moverPotrero(tx, est, { animalIds: ids, potreroId: t.potrero_id, fecha }, hoy); if (!m.ok) return m }
-  return n ? { ok: true, mensaje: `Entraron ${n} animales al encierre` } : { ok: false, error: 'Esos animales ya estaban en un encierre' }
+  return n ? { ok: true, mensaje: n === 1 ? "Entró 1 animal al encierre" : `Entraron ${n} animales al encierre` } : { ok: false, error: 'Esos animales ya estaban en un encierre' }
 }
 
 export async function cargarEntrega(tx: Tx, est: string, e: { tandaId: string; fecha: string; kg: number; costo: number | null }): Promise<Resultado> {
