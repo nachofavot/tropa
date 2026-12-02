@@ -52,7 +52,7 @@ Lleva unos 20 minutos. **Las claves secretas nunca se pegan en un chat ni en el 
 1. En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**. Nombre `SUPABASE_DB_URL`, valor: la connection string del **Session pooler** (puerto 5432) del paso 1.5. El respaldo no funciona con la del Transaction pooler.
 2. **Actions → Respaldo diario → Run workflow** para probarlo una vez. Al terminar, en la corrida aparece un archivo `respaldo-…` para bajar.
 
-Desde ahí corre solo todas las noches a las 3:17 y cada copia se guarda 30 días. Supabase además hace sus propios respaldos diarios.
+Desde ahí corre solo todas las noches a las 3:17 y cada copia se guarda 30 días. En el plan gratuito Supabase no guarda respaldos propios, así que este es el respaldo. Además, como se conecta todos los días a la base, evita que Supabase pause el proyecto por falta de uso.
 
 ---
 
