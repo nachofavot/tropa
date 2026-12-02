@@ -41,7 +41,7 @@ export default async function Inicio() {
   return <>
     <div className="ph"><div><h1>Inicio</h1><p>{c.establecimiento.nombre} · {formatoFecha(hoy)}</p></div></div>
     <div className="kg">
-      <Kpi label="Cabezas" value={formatoNumero(s.total)} sub={`${s.Vaca} vacas · ${s.Vaquillona} vaquillonas · ${s.Toro} toros`} icono="tag" />
+      <Kpi label="Cabezas" value={formatoNumero(s.total)} sub={`${s.Vaca} ${s.Vaca === 1 ? 'vaca' : 'vacas'} · ${s.Vaquillona} ${s.Vaquillona === 1 ? 'vaquillona' : 'vaquillonas'} · ${s.Toro} ${s.Toro === 1 ? 'toro' : 'toros'}`} icono="tag" />
       <Kpi label="Terneros al pie" value={formatoNumero(s.Ternero + s.Ternera)} sub={`${s.Ternero} machos · ${s.Ternera} hembras`} icono="scale" />
       <Kpi label="Preñez" value={pct(prenez)} sub={ind.prenez != null ? `tacto de la campaña ${ind.nombre}` : indAnt.prenez != null ? `campaña ${indAnt.nombre}` : 'sin tactos cargados'} icono="heart" tono="t2" />
       <Kpi label="Destete" value={pct(indAnt.destete)} sub={indAnt.pesoDestete ? `${Math.round(indAnt.pesoDestete)} kg promedio · ${indAnt.nombre}` : `campaña ${indAnt.nombre}`} icono="leaf" />
@@ -58,7 +58,7 @@ export default async function Inicio() {
         <Lineas titulo="Cabezas y vacas por mes" etiquetas={evo.map(e => mesCorto(e.mes))} series={[{ nombre: 'Cabezas', valores: evo.map(e => e.total), color: 1 }, { nombre: 'Vacas', valores: evo.map(e => e.vacas), color: 2 }]} />
       </section>
       {admin ? <section className="card"><div className="ch"><h2>Ingresos y egresos</h2><span>últimos 12 meses</span></div>
-        <Barras titulo="Ingresos y egresos por mes" etiquetas={meses.map(mesCorto)} fmt={formatoPlata} series={[{ nombre: 'Ingresos', valores: porMes('in'), color: 1 }, { nombre: 'Egresos', valores: porMes('out'), color: 3 }]} />
+        {plata.length ? <Barras titulo="Ingresos y egresos por mes" etiquetas={meses.map(mesCorto)} fmt={formatoPlata} series={[{ nombre: 'Ingresos', valores: porMes('in'), color: 1 }, { nombre: 'Egresos', valores: porMes('out'), color: 3 }]} /> : <p className="hint">Todavía no hay movimientos de plata. Cargalos con el botón Cargar o importá el CSV de GastosBot en Configuración.</p>}
       </section> : <section className="card"><div className="ch"><h2>Rodeo por categoría</h2></div>
         <Barras titulo="Cabezas por categoría" etiquetas={['Vacas', 'Vaquillonas', 'Terneras', 'Terneros', 'Toros']} series={[{ nombre: 'Cabezas', valores: [s.Vaca, s.Vaquillona, s.Ternera, s.Ternero, s.Toro] }]} />
       </section>}

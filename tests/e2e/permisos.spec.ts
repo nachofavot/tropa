@@ -21,7 +21,7 @@ test('un empleado no ve Finanzas ni Configuración y no puede entrar por URL', a
   await expect(menu.getByRole('link', { name: 'Ganadería' })).toBeVisible()
   await expect(menu.getByRole('link', { name: 'Finanzas' })).toHaveCount(0)
   await expect(menu.getByRole('link', { name: 'Configuración' })).toHaveCount(0)
-  for (const url of ['/finanzas', '/configuracion/usuarios', '/configuracion/importar']) {
+  for (const url of ['/finanzas', '/finanzas?tab=cheques', '/reportes', '/configuracion/usuarios', '/configuracion/precios']) {
     await page.goto(url)
     await page.waitForURL('**/inicio')
   }

@@ -56,12 +56,28 @@ Desde ahí corre solo todas las noches a las 3:17 y cada copia se guarda 30 día
 
 ---
 
+## Actualizar a la versión completa (parte 2)
+
+Antes de publicar la parte 2 hay que sumar las tablas nuevas a la base (una sola vez):
+
+1. En Supabase, **SQL Editor → New query**.
+2. Copiá todo `supabase/migrations/0002_gestion.sql`, pegalo y tocá **Run**. Tiene que decir *Success*.
+
+Recién después se publica la versión nueva (si se publica antes, la página da error hasta que se corra el SQL).
+
+---
+
 ## Usarlo
 
 - **Pasar el historial en papel:** *Configuración → Importar datos → Bajar planilla modelo*. Completala en Excel (podés hacerlo de a poco y subirla varias veces: lo que ya está no se duplica). Antes de importar te muestra los errores con hoja y fila.
 - **Gastos de GastosBot:** en la misma pantalla, subí el CSV del bot.
 - **Sumar a alguien:** *Configuración → Usuarios → Invitar*. El empleado carga animales y eventos, pero no ve la plata ni la configuración.
 - **Llevarte todo:** *Configuración → Exportar y respaldo → Bajar Excel completo*.
+- **Manga:** elegí qué hacés (pesar, vacunar, tactar, destetar, mover u observar) y pasá los animales: caravana, dato y Enter. Cada uno se puede deshacer.
+- **Cargar escribiendo:** en *Cargar*, escribí un renglón por cosa («pesé la 318 con 210 kg», «vacuné las terneras contra aftosa»). Te muestra qué entendió antes de guardar.
+- **Precios y objetivos:** *Configuración → Precios y objetivos* para ver la plata en dólares o en kilos de ternero, valorizar el rodeo y ajustar el encierre y el servicio.
+- **Catálogo de venta:** en *Ganadería*, marcá animales y tocá *Armar catálogo*: se copia un enlace para mandarle al comprador.
+- **Modo oscuro:** abajo del menú (claro, oscuro o automático).
 
 ---
 
