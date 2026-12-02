@@ -6,6 +6,8 @@ import { CargaProvider } from '@/features/carga/CargaContext'
 import { CargaDialog } from '@/features/carga/CargaDialog'
 import type { Modulo } from '@/domain/config'
 import { Imprimir } from '@/components/Imprimir'
+import { NavProgreso } from '@/components/NavProgreso'
+import { Suspense } from 'react'
 
 const ITEMS: (ItemNav & { soloAdmin?: boolean; modulo?: Modulo })[] = [
   { href: '/inicio', label: 'Inicio', icono: 'home' },
@@ -36,6 +38,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <CargaDialog esAdmin={c.rol === 'admin'} />
       <div id="toast" role="status" />
       <Imprimir />
+      <Suspense><NavProgreso /></Suspense>
     </div></CargaProvider>
   )
 }

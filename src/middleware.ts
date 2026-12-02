@@ -16,8 +16,9 @@ export async function middleware(req: NextRequest) {
       setAll: lista => { lista.forEach(({ name, value }) => req.cookies.set(name, value)); res = NextResponse.next({ request: req }); lista.forEach(({ name, value, options }) => res.cookies.set(name, value, options)) },
     },
   })
-  const { data } = await sb.auth.getUser()
-  if (!data.user && !publica) return NextResponse.redirect(new URL('/ingresar', req.url))
+  // getClaims verifica el token localmente (claves asimétricas) sin ir al servidor de Supabase en cada clic
+  const { data } = await sb.auth.getClaims()
+  if (!data?.claims && !publica) return NextResponse.redirect(new URL('/ingresar', req.url))
   return res
 }
 

@@ -21,8 +21,9 @@ export const usuarioActual = cache(async (): Promise<{ id: string; email: string
     return u ? { id: u.id, email: u.email } : null
   }
   const sb = await supabaseServidor()
-  const { data } = await sb.auth.getUser()
-  return data.user ? { id: data.user.id, email: data.user.email ?? '' } : null
+  const { data } = await sb.auth.getClaims()
+  const cl = data?.claims
+  return cl?.sub ? { id: cl.sub, email: String(cl.email ?? '') } : null
 })
 
 export const getContexto = cache(async (): Promise<Contexto> => {
