@@ -16,11 +16,11 @@ test('humo: ingresar, tener campo, cargar un animal, verlo y exportar', async ({
     await page.getByLabel('Email').fill(email)
     await page.getByLabel('Contraseña').fill(clave)
     await page.getByRole('button', { name: 'Entrar' }).click()
-    await page.waitForURL(/\/(ganaderia|bienvenida)/)
+    await page.waitForURL(/\/(inicio|bienvenida)/)
     if (page.url().includes('/bienvenida')) {
       await page.getByLabel('Nombre del campo').fill('Campo de prueba')
       await page.getByRole('button', { name: 'Crear el campo' }).click()
-      await page.waitForURL('**/ganaderia')
+      await page.waitForURL('**/inicio')
     }
   } else await registrarYCrearCampo(page, 'Campo de prueba')
 

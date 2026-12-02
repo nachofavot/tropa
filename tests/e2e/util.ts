@@ -11,6 +11,6 @@ export async function registrarYCrearCampo(page: Page, nombre = 'La Esperanza') 
   await page.waitForURL('**/bienvenida')
   await page.getByLabel('Nombre del campo').fill(nombre)
   await page.getByRole('button', { name: 'Crear el campo' }).click()
-  await page.waitForURL('**/ganaderia')
+  await page.waitForURL('**/inicio')
   return email
 }

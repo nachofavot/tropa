@@ -47,3 +47,6 @@
 :root[data-theme=dark] .wa{background:#1f231e}:root[data-theme=dark] .wa div{background:#2a2f29}
 :root[data-theme=dark] .dbox.dc-b{background:#1a2638}
 :root[data-theme=dark] img.logo-inv{filter:invert(1)}
+/* series de gráficos (validadas para daltonismo en claro y oscuro): verde, azul, ámbar */
+:root{--c1:#4f7a3a;--c2:#3b6fd4;--c3:#c27a1a;--cgrid:#e7e8e3}
+:root[data-theme=dark]{--c1:#6fa35a;--c2:#5b8ee6;--c3:#d08a2e;--cgrid:#2b312b}

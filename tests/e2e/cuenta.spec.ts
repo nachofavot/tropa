@@ -18,7 +18,7 @@ test('salir y volver a entrar con la misma cuenta', async ({ page }) => {
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Contraseña').fill('una-clave-segura')
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await page.waitForURL('**/ganaderia')
+  await page.waitForURL('**/inicio')
   await expect(page.locator('#side .side-foot')).toContainText('El Ombú')
 })
 
@@ -34,11 +34,11 @@ test('olvidé mi contraseña avisa que llega un email, y la página de nueva con
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Contraseña').fill('cualquiera')
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await page.waitForURL('**/ganaderia')
+  await page.waitForURL('**/inicio')
   await page.goto('/clave')
   await page.getByLabel('Contraseña nueva').fill('otra-clave-segura')
   await page.getByRole('button', { name: 'Guardar contraseña' }).click()
-  await page.waitForURL('**/ganaderia')
+  await page.waitForURL('**/inicio')
 })
 
 test('un link de confirmación inválido vuelve a ingresar con un aviso', async ({ page }) => {

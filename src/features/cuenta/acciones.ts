@@ -29,7 +29,7 @@ export async function ingresar(_: Resultado | null, f: FormData): Promise<Result
     const { error } = await (await supabaseServidor()).auth.signInWithPassword({ email, password: clave })
     if (error) return { ok: false, error: 'Email o contraseña incorrectos' }
   }
-  redirect('/ganaderia')
+  redirect('/inicio')
 }
 
 export async function registrar(_: Resultado | null, f: FormData): Promise<Resultado> {
@@ -57,7 +57,7 @@ export async function crearEstablecimiento(_: Resultado | null, f: FormData): Pr
   if (!nombre) return { ok: false, error: 'Poné el nombre del campo' }
   const t = (k: string) => String(f.get(k) || '').trim() || null
   await conUsuario(u.id, tx => tx`select crear_establecimiento(${nombre}, ${t('renspa')}, ${t('cuig')}, ${t('localidad')})`)
-  redirect('/ganaderia')
+  redirect('/inicio')
 }
 
 /** Invita por email a un usuario nuevo con un rol. Solo admin. */
@@ -100,5 +100,5 @@ export async function actualizarClave(_: Resultado | null, f: FormData): Promise
     const { error } = await (await supabaseServidor()).auth.updateUser({ password: clave })
     if (error) return { ok: false, error: 'No se pudo guardar la contraseña. Probá de nuevo.' }
   }
-  redirect('/ganaderia')
+  redirect('/inicio')
 }

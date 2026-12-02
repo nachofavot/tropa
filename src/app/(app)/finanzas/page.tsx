@@ -9,7 +9,7 @@ import { TablaMovimientos } from '@/features/finanzas/TablaMovimientos'
 
 export default async function Finanzas({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const c = await exigirContexto()
-  if (c.rol !== 'admin') redirect('/ganaderia')
+  if (c.rol !== 'admin') redirect('/inicio')
   const sp = await searchParams
   const f = { q: sp.q || '', tipo: (sp.tipo || '') as 'in' | 'out' | '', categoria: sp.cat || '' }
   const [movs, r, cats] = await conUsuario(c.usuario.id, async tx => [await listarMovimientos(tx, c.establecimiento.id, f), await resumen(tx, c.establecimiento.id, hoyAR()), await categorias(tx, c.establecimiento.id)] as const)

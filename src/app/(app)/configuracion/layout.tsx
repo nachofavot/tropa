@@ -6,7 +6,7 @@ const SECCIONES = [['establecimiento', 'Establecimiento'], ['potreros', 'Potrero
 
 export default async function ConfigLayout({ children }: { children: React.ReactNode }) {
   const c = await exigirContexto()
-  if (c.rol !== 'admin') redirect('/ganaderia')
+  if (c.rol !== 'admin') redirect('/inicio')
   return (
     <>
       <div className="ph"><div><h1>Configuración</h1><p>Todos los datos del sistema se pueden editar desde acá</p></div></div>

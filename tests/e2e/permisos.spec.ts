@@ -16,14 +16,14 @@ test('un empleado no ve Finanzas ni Configuración y no puede entrar por URL', a
   await page.getByLabel('Email').fill(empleado)
   await page.getByLabel('Contraseña').fill('cualquiera')
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await page.waitForURL('**/ganaderia')
+  await page.waitForURL('**/inicio')
   const menu = page.locator('nav')
   await expect(menu.getByRole('link', { name: 'Ganadería' })).toBeVisible()
   await expect(menu.getByRole('link', { name: 'Finanzas' })).toHaveCount(0)
   await expect(menu.getByRole('link', { name: 'Configuración' })).toHaveCount(0)
   for (const url of ['/finanzas', '/configuracion/usuarios', '/configuracion/importar']) {
     await page.goto(url)
-    await page.waitForURL('**/ganaderia')
+    await page.waitForURL('**/inicio')
   }
   expect((await page.request.get('/api/exportar', { maxRedirects: 0 })).status()).toBe(403)
 })
